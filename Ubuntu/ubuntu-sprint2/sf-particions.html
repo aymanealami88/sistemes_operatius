@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 · Sistemes de fitxers i particions</title>
+  <link rel="stylesheet" href="../../css/estils.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="hero-nav">
+    <a href="../../index.html">Portada</a>
+    <a href="../../sprints.html">Índex de sprints</a>
+    <a href="https://github.com/aymanealami88/sistemes_operatius" target="_blank" rel="noopener">Codi a GitHub ↗</a>
+  </nav>
+  <div class="hero-titol">
+    <p class="miguetes"><a href="../../index.html">Portada</a> / <a href="../../sprints.html">Índex de sprints</a> / <a href="index.html">Sprint 2</a> / <a href="sistemes-fitxers.html">Sistemes de fitxers</a> / Particions</p>
+    <h1>4.1. Sistemes de fitxers i particions</h1>
+    <p class="subtitol">El disc de radiologia: sectors, blocs i partició NTFS amb clústers de 64 KiB</p>
+  </div>
+</header>
+
+<main class="contenidor">
+  <section class="panell">
+    <a id="inici-practica"></a>
+    <p class="tornar-index"><a href="sistemes-fitxers.html">← Tornar a Sistemes de fitxers</a></p>
+
+    <table class="taula-apartats">
+      <thead>
+        <tr><th>#</th><th>Apartat</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#preguntes-inicials">Part 1: Preguntes i comprovacions sobre sectors i blocs</a></td></tr>
+        <tr><td>2</td><td><a href="#missio-radiologia">Part 2: La missió — El disc de radiologia (Nivells 0 a 4)</a></td></tr>
+        <tr><td>3</td><td><a href="#pregunta-final">Conclusió i pregunta final</a></td></tr>
+      </tbody>
+    </table>
+
+    <!-- PART 1 -->
+    <article class="apartat" id="preguntes-inicials">
+      <h2>1. Preguntes sobre sectors i blocs</h2>
+
+      <p><strong>Pregunta 1: Què és un sector? Qui en decideix la mida, el disc o nosaltres quan formatem?</strong><br>
+      Un sector és la unitat física mínima d'emmagatzematge en què es divideix la superfície d'un disc (habitualment de 512 bytes o 4096 bytes). La seva mida ve determinada de fàbrica pel maquinari del disc i no la podem modificar nosaltres en formatar.</p>
+
+      <p><strong>Pregunta 2: Quina mida de sector té el vostre disc /dev/sdb? Per què l'ordre mostra dos valors, un de lògic i un de físic?</strong><br>
+      El disc <code>/dev/sdb</code> té una mida de 512 bytes tant de sector lògic (<code>LOG-SEC</code>) com de sector físic (<code>PHY-SEC</code>). Es mostren dos valors perquè els discos moderns poden tenir sectors físics de 4096 bytes per eficiència, però emulen sectors lògics de 512 bytes per mantenir la compatibilitat amb sistemes operatius i programari antic.</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura1SFP.png" alt="Captura 1: Sortida de lsblk amb la mida dels sectors de /dev/sdb">
+
+      <p><strong>Pregunta 3: Què és un bloc (clúster a Windows)? En què es diferencia d'un sector i quan se'n tria la mida?</strong><br>
+      Un bloc o clúster és l'agrupació mínima de sectors consecutius que el sistema operatiu utilitza per llegir, escriure i assignar espai als fitxers. Mentre que el sector és una divisió física del disc, el bloc és una unitat lògica del sistema de fitxers, i la seva mida es tria en el moment de formatar la partició.</p>
+
+      <p><strong>Pregunta 4: Quina mida de bloc té la partició ext4 de classe i quants sectors caben en un bloc?</strong><br>
+      La partició <code>/dev/sdb1</code> té una mida de bloc de <strong>2048 bytes (2 KiB)</strong>. Com que cada sector ocupa 512 bytes, dins de cada bloc hi caben <strong>4 sectors</strong> ($2048 / 512 = 4$).</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura2.1SFP.png" alt="Captura 2.1: Mida de bloc amb stat -f">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura2.2SFP.png" alt="Captura 2.2: Confirmació de la mida de bloc amb tune2fs">
+
+      <p><strong>Pregunta 5: Càlcul d'ocupació per a un fitxer de 3000 bytes</strong></p>
+      <ul>
+        <li><strong>A ext4 (blocs de 2048 bytes):</strong> Necessita <strong>2 blocs</strong> (4096 bytes en total), de manera que en queden <strong>1096 bytes buits</strong> ($4096 - 3000$).</li>
+        <li><strong>A NTFS (clústers de 64 KiB = 65.536 bytes):</strong> Ocupa <strong>1 sol clúster</strong> sencer, deixant <strong>62.536 bytes desaprofitats</strong> ($65.536 - 3000$).</li>
+        <li><strong>Sectors per clúster de 64 KiB:</strong> Un clúster de 65.536 bytes conté <strong>128 sectors</strong> de 512 bytes ($65.536 / 512 = 128$).</li>
+      </ul>
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- PART 2 -->
+    <article class="apartat" id="missio-radiologia">
+      <h2>2. La missió: El disc de radiologia</h2>
+
+      <p><strong>Nivell 0: La meitat lliure del disc</strong><br>
+      Creació de la segona partició primària (<code>/dev/sdb2</code>) a l'espai lliure de 1023 MiB amb <code>fdisk</code> i assignació del tipus <code>7</code> (HPFS/NTFS/exFAT).</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura3SFP.png" alt="Captura 3: Taula de particions de /dev/sdb amb sdb1 i sdb2">
+
+      <p><strong>Nivell 1: Una partició NTFS amb clústers de 64 KiB</strong><br>
+      Instal·lació de <code>ntfs-3g</code> i formateig de <code>/dev/sdb2</code> amb <code>mkfs.ntfs -f -c 65536 -L radiologia</code> per fixar clústers de 64 KiB.</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura4.1SFP.png" alt="Captura 4.1: Formateig NTFS amb clústers de 65536 bytes">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura4.2SFP.png" alt="Captura 4.2: Comprovació del sistema de fitxers i etiqueta amb lsblk -f">
+
+      <p><strong>Nivell 2: Muntar a mà i comprovar el clúster</strong><br>
+      Muntatge manual a <code>/var/particio2</code> assignant <code>uid=1000,gid=1000</code> i verificació de la mida de bloc de 65.536 bytes amb <code>stat -f</code> i tipus <code>fuseblk</code> amb <code>df -hT</code>.</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura5.1SFP.png" alt="Captura 5.1: Comprovació del clúster de 65536 bytes amb stat -f">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura5.2SFP.png" alt="Captura 5.2: Verificació del muntatge fuseblk amb df -hT">
+
+      <p><strong>Nivell 3: Muntatge definitiu amb /etc/fstab</strong><br>
+      Configuració de l'entrada amb l'UUID de <code>/dev/sdb2</code> a <code>/etc/fstab</code> amb les opcions <code>defaults,nofail,uid=1000,gid=1000</code>, verificació amb <code>findmnt --verify</code> i muntatge automàtic amb <code>mount -a</code>.</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura6.1SFP.png" alt="Captura 6.1: Verificació de fstab amb findmnt --verify">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura6.2SFP.png" alt="Captura 6.2: Línies de les particions a /etc/fstab">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura6.3SFP.png" alt="Captura 6.3: Ambdues particions muntades amb df -hT">
+
+      <p><strong>Nivell 4: Reinici i prova del fitxer</strong><br>
+      Després de reiniciar el sistema, es comprova que <code>/var/particio1</code> i <code>/var/particio2</code> es munten automàticament i es compara l'espai real ocupat per un fitxer de 3000 bytes (<code>4.0K</code> a ext4 enfront de <code>64K</code> a NTFS).</p>
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura7.1SFP.png" alt="Captura 7.1: Muntatge automàtic després del reinici">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura7.2.1SFP.png" alt="Captura 7.2.1: Creació i còpia de l'informe de 3000 bytes">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura7.2.2SFP.png" alt="Captura 7.2.2: Mida lògica dels dos fitxers amb ls -l">
+      <img src="../../img/Sprint2-Ubuntu/4-Sistemes_De_Fitxers/SFP/captura7.3SFP.png" alt="Captura 7.3: Comparació d'espai real ocupat al disc amb du -h">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- PART 3 -->
+    <article class="apartat" id="pregunta-final">
+      <h2>3. Pregunta final</h2>
+      <p><strong>Pregunta 6: Coincideix el que heu vist amb el càlcul de la pregunta 5? Si un clúster de 64 KiB fa perdre tant d'espai amb els fitxers petits, per què a radiologia els volen igualment?</strong><br>
+      Sí, coincideix exactament: el fitxer de 3000 bytes ocupa 4,0 KiB a ext4 (dos blocs de 2 KiB) i 64 KiB a la partició NTFS (un clúster complet). Tot i que amb fitxers petits es desaprofita espai (fragmentació interna), a radiologia els interessa utilitzar clústers de 64 KiB perquè la gran majoria dels fitxers són imatges mèdiques DICOM molt pesades (entre 10 MB i 250 MB). Amb clústers grans, cada fitxer es divideix en menys fragments, la taula d'assignació és molt més lleugera i la lectura i escriptura seqüencial dels fitxers grans és molt més ràpida.</p>
+
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a> · <a href="sistemes-fitxers.html">← Tornar a Sistemes de fitxers</a></p>
+    </article>
+  </section>
+</main>
+
+<footer class="peu">
+  <p class="peu-llicencia">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">
+      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31">
+    </a>
+    <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+  </p>
+  <p class="autoria">Autor/a: <strong>Aymane Alami Ben Aissa</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+</footer>
+
+</body>
+</html>
