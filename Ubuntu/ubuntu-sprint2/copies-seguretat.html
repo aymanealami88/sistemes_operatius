@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 · Còpies de seguretat i automatització</title>
+  <link rel="stylesheet" href="../../css/estils.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="hero-nav">
+    <a href="../../index.html">Portada</a>
+    <a href="../../sprints.html">Índex de sprints</a>
+    <a href="https://github.com/aymanealami88/sistemes_operatius" target="_blank" rel="noopener">Codi a GitHub ↗</a>
+  </nav>
+  <div class="hero-titol">
+    <p class="miguetes"><a href="../../index.html">Portada</a> / <a href="../../sprints.html">Índex de sprints</a> / <a href="index.html">Sprint 2</a> / Còpies de seguretat</p>
+    <h1>1. Còpies de seguretat i automatització</h1>
+    <p class="subtitol">Escape room: L'arxiu perdut (cp, rsync, dd, Déjà Dup, cron i anacron)</p>
+  </div>
+</header>
+
+<main class="contenidor">
+  <section class="panell">
+    <a id="inici-practica"></a>
+    <p class="tornar-index"><a href="index.html">← Tornar als blocs de l'Sprint 2</a></p>
+
+    <table class="taula-apartats">
+      <thead>
+        <tr><th>#</th><th>Fase del joc</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td><a href="#nivell0">Nivell 0: Preparar l'arxiu i el disc de còpies</a></td></tr>
+        <tr><td>1</td><td><a href="#sala1">Sala 1: La còpia amb cp</a></td></tr>
+        <tr><td>2</td><td><a href="#sala2">Sala 2: La còpia incremental amb rsync</a></td></tr>
+        <tr><td>3</td><td><a href="#sala3">Sala 3: La imatge de disc amb dd</a></td></tr>
+        <tr><td>4</td><td><a href="#sala4">Sala 4: Còpies gràfiques amb Déjà Dup</a></td></tr>
+        <tr><td>5</td><td><a href="#sala5">Sala 5: Còpia nocturna programada amb cron</a></td></tr>
+        <tr><td>6</td><td><a href="#sala6">Sala 6: Informe diari amb anacron i frase secreta</a></td></tr>
+      </tbody>
+    </table>
+
+    <!-- NIVELL 0 -->
+    <article class="apartat" id="nivell0">
+      <h2>Nivell 0: Preparar l'arxiu</h2>
+      <p>Creació del nou disc virtual d'1 GB (<code>/dev/sdc</code>) amb dues particions en ext4: <code>sdc1</code> (800 MB, etiqueta <em>copies</em>) muntada a <code>/mnt/copies</code> i <code>sdc2</code> (223 MB, etiqueta <em>caixa</em>) muntada a <code>/mnt/caixa</code> de forma persistent a <code>/etc/fstab</code>. Preparació de la carpeta <code>~/sala</code> mitjançant l'script <code>crea_sala.sh</code>.</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT1.png" alt="Captura 1: Particions muntades a /dev/sdc i execució de crea_sala.sh">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- SALA 1 -->
+    <article class="apartat" id="sala1">
+      <h2>Sala 1: La còpia amb cp</h2>
+      <p>Còpia completa de la carpeta <code>~/sala</code> al disc de còpies amb <code>cp -a</code> conservant permisos i dates. Després de simular el desastre 1 (esborrat de <code>expedients</code>), es restaura la carpeta des de la còpia i s'obté la primera clau.</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT2.png" alt="Captura 2: Desastre 1 i recuperació de la clau 1 amb cp">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- SALA 2 -->
+    <article class="apartat" id="sala2">
+      <h2>Sala 2: La còpia amb rsync</h2>
+      <p>Sincronització incremental amb <code>rsync -av</code>. Comprovació prèvia amb <code>--delete --dry-run</code> per evitar esborrar <code>clau2.txt</code> de la còpia després del desastre 2, recuperació de la clau i configuració de <code>--backup --backup-dir=/mnt/copies/esborrats</code> per conservar els fitxers eliminats.</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT3.1.png" alt="Captura 3.1: Prova dry-run de rsync">
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT3.2.png" alt="Captura 3.2: Recuperació de la clau de la sala 2">
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT3.3.png" alt="Captura 3.3: Fitxer esborrat desat a /mnt/copies/esborrats">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- SALA 3 -->
+    <article class="apartat" id="sala3">
+      <h2>Sala 3: La imatge amb dd</h2>
+      <p>Desmuntatge de <code>/mnt/caixa</code> i creació d'una imatge sector a sector (<code>caixa.img</code>) amb <code>dd</code>, verificant-ne la integritat amb <code>sha256sum</code>. Després del formateig provocat pel desastre 3, es bolca de nou la imatge sobre <code>/dev/sdc2</code> i es recupera la tercera clau.</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT4.png" alt="Captura 4: Hashes idèntics, caixa formatada i restauració de la clau 3">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- SALA 4 -->
+    <article class="apartat" id="sala4">
+      <h2>Sala 4: Déjà Dup</h2>
+      <p>Configuració de còpies gràfiques amb Déjà Dup cap a <code>/mnt/copies/dejadup</code>. Realització d'una còpia completa inicial i una segona còpia incremental després d'afegir un fitxer nou. Restauració de <code>clau4.txt</code> després del desastre 4.</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT5.1.png" alt="Captura 5.1: Còpies realitzades amb Déjà Dup">
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT5.2.png" alt="Captura 5.2: Recuperació i lectura de la clau de la sala 4">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- SALA 5 -->
+    <article class="apartat" id="sala5">
+      <h2>Sala 5: La còpia de cada nit amb cron</h2>
+      <p>Creació de l'script <code>copia_nit.sh</code> que executa <code>rsync</code> i escriu al registre <code>~/copies.log</code>. Programació al <code>crontab -e</code> cada minut per verificar que el sistema l'executa sense terminal (desbloquejant la clau 5) i posterior configuració diària a les 2:00 de la matinada (<code>0 2 * * *</code>).</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT6.1.png" alt="Captura 6.1: Registre ~/copies.log amb la clau de la sala 5">
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT6.2.png" alt="Captura 6.2: Configuració final del crontab -l">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- SALA 6 -->
+    <article class="apartat" id="sala6">
+      <h2>Sala 6: L'informe diari amb anacron</h2>
+      <p>Creació de l'script <code>/etc/cron.daily/informe-sala</code>, ajust del retard a 1 minut a <code>/etc/anacrontab</code> i esborrat de la marca temporal de <code>/var/spool/anacron/cron.daily</code>. Després de reiniciar, <code>anacron</code> genera l'informe amb la sisena clau i s'obté la frase secreta completa.</p>
+      <img src="../../img/Sprint2-Ubuntu/1-%20Copies_Seg_Auto_Tasc/CSAT7.png" alt="Captura 7: Informe d'anacron, marca diària i frase secreta">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a> · <a href="index.html">← Tornar als blocs de l'Sprint 2</a></p>
+    </article>
+  </section>
+</main>
+
+<footer class="peu">
+  <p class="peu-llicencia">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">
+      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31">
+    </a>
+    <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+  </p>
+  <p class="autoria">Autor/a: <strong>Aymane Alami Ben Aissa</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+</footer>
+
+</body>
+</html>
