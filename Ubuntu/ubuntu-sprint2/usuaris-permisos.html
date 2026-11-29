@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 · Gestió d'usuaris, grups i permisos</title>
+  <link rel="stylesheet" href="../../css/estils.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="hero-nav">
+    <a href="../../index.html">Portada</a>
+    <a href="../../sprints.html">Índex de sprints</a>
+    <a href="https://github.com/aymanealami88/sistemes_operatius" target="_blank" rel="noopener">Codi a GitHub ↗</a>
+  </nav>
+  <div class="hero-titol">
+    <p class="miguetes"><a href="../../index.html">Portada</a> / <a href="../../sprints.html">Índex de sprints</a> / <a href="index.html">Sprint 2</a> / Usuaris, grups i permisos</p>
+    <h1>2. Gestió d'usuaris, grups i permisos</h1>
+    <p class="subtitol">Obrim el gimnàs: administració de comptes, entorn d'usuari i permisos</p>
+  </div>
+</header>
+
+<main class="contenidor">
+  <section class="panell">
+    <a id="inici-practica"></a>
+    <p class="tornar-index"><a href="index.html">← Tornar als blocs de l'Sprint 2</a></p>
+
+    <table class="taula-apartats">
+      <thead>
+        <tr><th>#</th><th>Nivell de la missió</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#nivell1">Nivell 1: Donar d'alta la gent (usuaris i grups)</a></td></tr>
+        <tr><td>2</td><td><a href="#nivell2">Nivell 2: On ho apunta Linux (getent passwd i group)</a></td></tr>
+        <tr><td>3</td><td><a href="#nivell3">Nivell 3: Propietari i grup (chown i chgrp)</a></td></tr>
+        <tr><td>4</td><td><a href="#nivell4">Nivell 4: Fitxes privades (permisos numèrics 640)</a></td></tr>
+        <tr><td>5</td><td><a href="#nivell5">Nivell 5: La rutina setmanal (permisos simbòlics g+w)</a></td></tr>
+        <tr><td>6</td><td><a href="#nivell6">Nivell 6: Carta de benvinguda (.bashrc i /etc/skel)</a></td></tr>
+      </tbody>
+    </table>
+
+    <!-- NIVELL 1 -->
+    <article class="apartat" id="nivell1">
+      <h2>Nivell 1: Donar d'alta la gent</h2>
+      <p>Creació de l'estructura base a <code>/srv/gimnas</code>, alta dels tres usuaris (<code>rita</code>, <code>berta</code> i <code>nil</code>) amb <code>adduser</code>, creació dels grups <code>monitors</code> i <code>socis</code> amb <code>addgroup</code> i verificació de la pertinença a cada grup mitjançant l'ordre <code>id</code>.</p>
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP1.png" alt="Captura 1: Sortides de id rita, id berta i id nil">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- NIVELL 2 -->
+    <article class="apartat" id="nivell2">
+      <h2>Nivell 2: On ho apunta Linux</h2>
+      <p>Consulta de la informació d'usuaris i grups al sistema mitjançant <code>getent passwd</code> i <code>getent group</code>, i exportació de la llista de grups del gimnàs al fitxer <code>~/llista.txt</code>.</p>
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP2.png" alt="Captura 2: Sortides de getent passwd i getent group">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- NIVELL 3 -->
+    <article class="apartat" id="nivell3">
+      <h2>Nivell 3: Propietari i grup</h2>
+      <p>Assignació del grup <code>monitors</code> al directori <code>/srv/gimnas/rutines</code> amb <code>chgrp</code> i canvi de propietari i grup de les fitxes individuals (<code>berta:monitors</code> i <code>nil:monitors</code>) amb <code>chown</code>.</p>
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP3.png" alt="Captura 3: Propietaris i grups de rutines i fitxes amb ls -l">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- NIVELL 4 -->
+    <article class="apartat" id="nivell4">
+      <h2>Nivell 4: Fitxes privades</h2>
+      <p>Aplicació de permisos numèrics <code>640</code> (<code>-rw-r-----</code>) a les fitxes dels socis. Comprovació pràctica iniciant sessió amb <code>su - berta</code> (pot llegir i escriure la seva fitxa, però rep <em>Permission denied</em> a la del Nil) i amb <code>su - rita</code> (pot llegir les fitxes com a monitora, però no modificar-les).</p>
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP4.1.png" alt="Captura 4.1: Comprovació de permisos amb la Berta">
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP4.2.png" alt="Captura 4.2: Comprovació de lectura i restricció d'escriptura amb la Rita">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- NIVELL 5 -->
+    <article class="apartat" id="nivell5">
+      <h2>Nivell 5: La rutina setmanal</h2>
+      <p>Modificació simbòlica de permisos amb <code>chmod g+w /srv/gimnas/rutines</code> (passant de <code>755</code> a <code>775</code>). Verificació que la Rita pot crear la rutina <code>dilluns.txt</code> dins del directori, mentre que la Berta pot llistar el contingut però no crear-hi fitxers nous.</p>
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP5.png" alt="Captura 5: Permisos rwx per al grup monitors i proves amb la Rita i la Berta">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a></p>
+    </article>
+
+    <!-- NIVELL 6 -->
+    <article class="apartat" id="nivell6">
+      <h2>Nivell 6: Carta de benvinguda</h2>
+      <p>Personalització de l'entorn de la Rita afegint l'àlies <code>entreno</code> al seu fitxer <code>~/.bashrc</code> i configuració de la plantilla <code>/etc/skel/benvinguda.txt</code> perquè qualsevol nou usuari creat amb <code>useradd -m</code> (com en Pol) rebi automàticament la carta de benvinguda a la seva carpeta personal.</p>
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP6.1.png" alt="Captura 6.1: Àlies entreno de la Rita i carta a /home/pol">
+      <img src="../../img/Sprint2-Ubuntu/2-%20Gestió_UGP/UGP6.2.png" alt="Captura 6.2: Obertura de la porta final i frase secreta">
+      <p class="tornar-index"><a href="#inici-practica">↑ Pujar a dalt</a> · <a href="index.html">← Tornar als blocs de l'Sprint 2</a></p>
+    </article>
+  </section>
+</main>
+
+<footer class="peu">
+  <p class="peu-llicencia">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">
+      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31">
+    </a>
+    <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+  </p>
+  <p class="autoria">Autor/a: <strong>Aymane Alami Ben Aissa</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+</footer>
+
+</body>
+</html>
