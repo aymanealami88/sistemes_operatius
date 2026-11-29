@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 2 · Gestió de programari i usuaris</title>
-<link rel="stylesheet" href="../../css/estils.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 · Gestió de la Informació del Sistema i Administració</title>
+  <link rel="stylesheet" href="../../css/estils.css">
 </head>
 <body>
 
@@ -15,86 +15,45 @@
     <a href="https://github.com/aymanealami88/sistemes_operatius" target="_blank" rel="noopener">Codi a GitHub ↗</a>
   </nav>
   <div class="hero-titol">
-    <p class="miguetes"><a href="../../index.html">Portada</a> / <a href="../../sprints.html">Índex de sprints</a> / Sprint 2</p>
-    <h1>Sprint 2 · Gestió de programari i usuaris</h1>
-    <p class="subtitol">Índex d'apartats d'aquest sprint</p>
+    <p class="miguetes"><a href="../../index.html">Portada</a> / <a href="../../sprints.html">Índex de sprints</a> / Sprint 2 (Ubuntu)</p>
+    <h1>Sprint 2 · Ubuntu</h1>
+    <p class="subtitol">Gestió de la Informació del Sistema i Administració</p>
   </div>
 </header>
 
 <main class="contenidor">
   <section class="panell">
-    <a id="index-apartats"></a>
-    <table class="taula-apartats">
-      <thead>
-        <tr><th>#</th><th>Apartat</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td><a href="#apartat1">Gestió d'usuaris i grups</a></td></tr>
-        <tr><td>2</td><td><a href="#apartat2">Gestió de permisos</a></td></tr>
-        <tr><td>3</td><td><a href="#apartat3">Gestió de processos</a></td></tr>
-        <tr><td>4</td><td><a href="#apartat4">Sistemes de fitxers</a></td></tr>
-      </tbody>
-    </table>
+    <p>Selecciona un dels quatre blocs pràctics de l'Sprint 2 per veure'n el desenvolupament i les captures:</p>
 
-    <!-- APARTAT 1 -->
-    <article class="apartat" id="apartat1">
-      <h2>1. Gestió d'usuaris i grups</h2>
-      <p>Pendent d'afegir el contingut d'aquest bloc.</p>
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+    <div class="rejilla-targetes">
 
-    <!-- APARTAT 2 -->
-    <article class="apartat" id="apartat2">
-      <h2>2. Gestió de permisos</h2>
-      <p>Pendent d'afegir el contingut d'aquest bloc.</p>
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+      <a class="targeta" href="copies-seguretat.html">
+        <span class="numero">BLOC 1 · PRÀCTICA 1</span>
+        <h3>Còpies de seguretat i automatització</h3>
+        <p>Creació de còpies amb tar/rsync i programació de tasques automàtiques amb cron.</p>
+      </a>
 
-    <!-- APARTAT 3: GESTIÓ DE PROCESSOS -->
-    <article class="apartat" id="apartat3">
-      <h2>3. Gestió de processos</h2>
+      <a class="targeta" href="usuaris-permisos.html">
+        <span class="numero">BLOC 2 · PRÀCTICA 2</span>
+        <h3>Gestió d'usuaris, grups i permisos</h3>
+        <p>Administració de comptes locals, grups, propietats i permisos estàndard i especials.</p>
+      </a>
 
-      <p><strong>Nivell 0: Preparar el cas</strong><br>
-      Comprovació de la preparació de la carpeta de la missió, assignació de permisos d'execució als cinc scripts i llançament del sabotatge en segon pla.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura1.png" alt="Captura 1: Preparació dels scripts i execució del sabotatge">
+      <a class="targeta" href="processos.html">
+        <span class="numero">BLOC 3 · PRÀCTICA 3</span>
+        <h3>Gestió de processos</h3>
+        <p>Monitorització amb ps/top, control en segon pla, prioritats (renice) i senyals (kill).</p>
+      </a>
 
-      <p><strong>Nivell 1: Reconeixement</strong><br>
-      Visualització dels processos del sistema i localització dels sospitosos penjant directament del procés principal systemd a l'arbre de processos.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura2.png" alt="Captura 2: Arbre de processos amb pstree">
+      <a class="targeta" href="sistemes-fitxers.html">
+        <span class="numero">BLOC 4 · 2 PRÀCTIQUES</span>
+        <h3>Sistemes de fitxers</h3>
+        <p>Particionament de discs, muntatge de sistemes de fitxers i pràctiques de formateig.</p>
+      </a>
 
-      <p><strong>Nivell 2: Qui consumeix més?</strong><br>
-      Monitorització en temps real amb top ordenada per ús de CPU, on es detecta que els dos processos minador encapçalen el consum del sistema.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura3.png" alt="Captura 3: Monitorització de consum de CPU amb top">
+    </div>
 
-      <p><strong>Nivell 3: Interrogatori amb ps</strong><br>
-      Filtratge de la llista de processos per trobar els PID i la informació detallada dels tres sospitosos mitjançant pgrep i l'ordre ps personalitzada.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura4.png" alt="Captura 4: Filtratge i detall dels sospitosos amb ps i pgrep">
-
-      <p><strong>Nivell 4: Descarrega en segon pla</strong><br>
-      Control de l'execució del procés descarrega.sh alternant entre la congelació en primer pla i la continuació en segon pla comprovant-ho en dos terminals.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura5.png" alt="Captura 5: Control de primer i segon pla amb jobs, bg i fg">
-
-      <p><strong>Nivell 5: Prioritat a la descarrega</strong><br>
-      Assignació de major prioritat a la descàrrega urgent amb sudo renice -n -10, aconseguint que obtingui més del 80% del temps de CPU.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura6.png" alt="Captura 6: Canvi de prioritat amb renice a favor de la descàrrega">
-
-      <p><strong>Nivell 6: Neutralitzar</strong><br>
-      Neutralització dels minadors i l'espia mitjançant els senyals SIGTERM i SIGKILL (kill -9), així com la comprovació de pauses i reprès del procés de backup.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura7.png" alt="Captura 7: Gestió de senyals kill, SIGKILL, SIGSTOP i SIGCONT">
-
-      <p><strong>Nivell 7: Que no es perdi</strong><br>
-      Execució persistent de la descàrrega amb nohup en segon pla, assegurant que continuï fins a completar-se tot i tancar la finestra del terminal.</p>
-      <img src="../../img/Sprint2-Ubuntu/captura8.png" alt="Captura 8: Execució persistent en segon pla amb nohup">
-
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
-
-    <!-- APARTAT 4 -->
-    <article class="apartat" id="apartat4">
-      <h2>4. Sistemes de fitxers</h2>
-      <p>Pendent d'afegir el contingut d'aquest bloc.</p>
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+    <p class="tornar-index" style="margin-top: 24px;"><a href="../../sprints.html">← Tornar a l'índex de sprints</a></p>
   </section>
 </main>
 
